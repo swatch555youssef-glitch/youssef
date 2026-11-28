@@ -1,527 +1,69 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>المكتبة الفلسفية | Philosophy Library</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<title>مكتبة الفلاسفة | عالم الحكمة</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Noto+Naskh+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  :root {
-    --bg-dark: #0f0e17;
-    --bg-card: #1a1925;
-    --bg-card-hover: #232134;
-    --gold: #d4af37;
-    --gold-light: #f4e4a6;
-    --cream: #f5f0e1;
-    --text-primary: #e8e4d9;
-    --text-muted: #9a958a;
-    --accent: #8b6f47;
-    --border: #2d2b3d;
-  }
-
-  body {
-    font-family: 'Cairo', sans-serif;
-    background: var(--bg-dark);
-    color: var(--text-primary);
-    min-height: 100vh;
-    background-image: 
-      radial-gradient(circle at 20% 10%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
-      radial-gradient(circle at 80% 90%, rgba(139, 111, 71, 0.08) 0%, transparent 40%);
-  }
-
-  /* HEADER */
-  header {
-    text-align: center;
-    padding: 60px 20px 40px;
-    position: relative;
-    border-bottom: 1px solid var(--border);
-  }
-
-  header::after {
-    content: '';
-    position: absolute;
-    bottom: -1px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 120px;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  }
-
-  .logo {
-    font-size: 42px;
-    color: var(--gold);
-    margin-bottom: 15px;
-    letter-spacing: 2px;
-  }
-
-  h1 {
-    font-family: 'Amiri', serif;
-    font-size: 48px;
-    font-weight: 700;
-    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--accent));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin-bottom: 12px;
-  }
-
-  .subtitle {
-    color: var(--text-muted);
-    font-size: 16px;
-    font-weight: 300;
-    letter-spacing: 1px;
-  }
-
-  /* CONTAINER */
-  .container {
-    max-width: 1300px;
-    margin: 0 auto;
-    padding: 40px 20px;
-  }
-
-  /* FILTERS */
-  .filters {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 50px;
-  }
-
-  .filter-btn {
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-    padding: 10px 24px;
-    border-radius: 30px;
-    cursor: pointer;
-    font-family: 'Cairo', sans-serif;
-    font-size: 14px;
-    transition: all 0.3s ease;
-    font-weight: 500;
-  }
-
-  .filter-btn:hover,
-  .filter-btn.active {
-    background: var(--gold);
-    color: var(--bg-dark);
-    border-color: var(--gold);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
-  }
-
-  /* GRID */
-  .philosophers-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 30px;
-  }
-
-  /* CARD */
-  .card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    overflow: hidden;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-    animation: fadeIn 0.6s ease forwards;
-    opacity: 0;
-  }
-
-  @keyframes fadeIn {
-    to { opacity: 1; transform: translateY(0); }
-    from { opacity: 0; transform: translateY(20px); }
-  }
-
-  .card:hover {
-    transform: translateY(-8px);
-    border-color: var(--gold);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 30px rgba(212, 175, 55, 0.1);
-  }
-
-  .card-header {
-    padding: 30px 25px 20px;
-    position: relative;
-    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), transparent);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .era-badge {
-    display: inline-block;
-    background: rgba(212, 175, 55, 0.15);
-    color: var(--gold);
-    font-size: 11px;
-    padding: 4px 12px;
-    border-radius: 20px;
-    border: 1px solid rgba(212, 175, 55, 0.3);
-    margin-bottom: 12px;
-    letter-spacing: 0.5px;
-  }
-
-  .philosopher-name {
-    font-family: 'Amiri', serif;
-    font-size: 26px;
-    color: var(--gold-light);
-    margin-bottom: 6px;
-  }
-
-  .philosopher-name-en {
-    font-size: 13px;
-    color: var(--text-muted);
-    font-style: italic;
-    letter-spacing: 0.5px;
-  }
-
-  .avatar {
-    position: absolute;
-    top: 25px;
-    left: 25px;
-    width: 55px;
-    height: 55px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--gold), var(--accent));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Amiri', serif;
-    font-size: 24px;
-    color: var(--bg-dark);
-    font-weight: 700;
-    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
-  }
-
-  .card-body {
-    padding: 22px 25px;
-  }
-
-  .philosophy-school {
-    color: var(--gold);
-    font-size: 13px;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .bio {
-    color: var(--text-muted);
-    font-size: 13.5px;
-    line-height: 1.7;
-    margin-bottom: 18px;
-    min-height: 60px;
-  }
-
-  .books-title {
-    color: var(--cream);
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 10px;
-    padding-bottom: 8px;
-    border-bottom: 1px dashed var(--border);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .books-list {
-    list-style: none;
-  }
-
-  .books-list li {
-    padding: 8px 12px;
-    margin-bottom: 6px;
-    background: rgba(212, 175, 55, 0.05);
-    border-right: 2px solid var(--gold);
-    border-radius: 6px;
-    font-size: 13px;
-    color: var(--text-primary);
-    transition: all 0.2s ease;
-  }
-
-  .books-list li:hover {
-    background: rgba(212, 175, 55, 0.15);
-    transform: translateX(-4px);
-  }
-
-  /* SEARCH */
-  .search-box {
-    max-width: 500px;
-    margin: 0 auto 40px;
-    position: relative;
-  }
-
-  .search-box input {
-    width: 100%;
-    padding: 14px 20px 14px 50px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 30px;
-    color: var(--text-primary);
-    font-family: 'Cairo', sans-serif;
-    font-size: 14px;
-    outline: none;
-    transition: all 0.3s ease;
-  }
-
-  .search-box input:focus {
-    border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
-  }
-
-  .search-box::before {
-    content: '🔍';
-    position: absolute;
-    right: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 16px;
-    opacity: 0.6;
-  }
-
-  /* NO RESULTS */
-  .no-results {
-    text-align: center;
-    padding: 60px 20px;
-    color: var(--text-muted);
-    font-size: 16px;
-    display: none;
-  }
-
-  /* FOOTER */
-  footer {
-    text-align: center;
-    padding: 40px 20px;
-    border-top: 1px solid var(--border);
-    color: var(--text-muted);
-    font-size: 13px;
-    margin-top: 40px;
-  }
-
-  footer span { color: var(--gold); }
-
-  /* RESPONSIVE */
-  @media (max-width: 600px) {
-    h1 { font-size: 32px; }
-    .logo { font-size: 32px; }
-    header { padding: 40px 20px 30px; }
-    .philosophers-grid { grid-template-columns: 1fr; }
-  }
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Naskh Arabic',serif;background:#F7F3EA;color:#2F3437}
+h1,h2{font-family:'Amiri',serif}
+header{padding:15px;display:flex;justify-content:space-between;align-items:center;background:#F7F3EA;border-bottom:2px solid #C8B08A;position:sticky;top:0;z-index:10}
+.logo{font-size:24px;font-weight:700}
+.logo span{color:#7A9483}
+.btn{border:none;padding:10px 14px;border-radius:20px;cursor:pointer;font-family:inherit;background:#7A9483;color:#fff;font-size:15px}
+.btn2{background:#8298AB}
+.hero{text-align:center;padding:30px 15px}
+.hero h1{font-size:38px;margin:0;line-height:1.5}
+.hero p{font-size:18px;line-height:2;opacity:.8}
+.search{max-width:600px;margin:15px auto;display:flex;gap:8px;padding:0 10px}
+.search input{flex:1;padding:13px;border-radius:20px;border:2px solid #C8B08A;background:#fff;font-family:inherit;font-size:16px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:10px}
+.tab{padding:10px 16px;border-radius:20px;border:1px solid #C8B08A;background:#fff;cursor:pointer;white-space:nowrap;font-family:inherit}
+.tab.active{background:#7A9483;color:#fff}
+.concepts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 10px}
+.concept{background:#fff;border:1px solid #C8B08A;padding:8px 14px;border-radius:20px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:15px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.hero h1{font-size:30px}}
+.card{background:#fff;border-radius:20px;padding:16px;border:1px solid #e5ddd0}
+.card .school{font-size:13px;background:#C8B08A;padding:4px 10px;border-radius:20px}
+.card h2{margin:8px 0;font-size:26px}
+.card p{line-height:1.9;font-size:16px}
+.books{margin-top:10px;background:#F7F3EA;padding:10px;border-radius:12px}
+.footer{text-align:center;padding:25px;opacity:.7;line-height:2}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">☙ ❦ ❧</div>
-  <h1>المكتبة الفلسفية</h1>
-  <p class="subtitle">حكمة الأجيال · Philosophy Through the Ages</p>
+<div class="logo">📚 مكتبة <span>الفلاسفة</span></div>
+<button class="btn btn2">❤️ مفضلتي (<span id="favCount">0</span>)</button>
 </header>
-
-<div class="container">
-  <div class="search-box">
-    <input type="text" id="searchInput" placeholder="ابحث عن فيلسوف أو كتاب..." />
-  </div>
-
-  <div class="filters" id="filters">
-    <button class="filter-btn active" data-filter="all">الكل</button>
-    <button class="filter-btn" data-filter="يوناني">يوناني</button>
-    <button class="filter-btn" data-filter="إسلامي">إسلامي</button>
-    <button class="filter-btn" data-filter="أوروبي">أوروبي</button>
-    <button class="filter-btn" data-filter="عربي">عربي معاصر</button>
-  </div>
-
-  <div class="philosophers-grid" id="grid"></div>
-  <div class="no-results" id="noResults">لا توجد نتائج مطابقة 🔍</div>
+<div class="hero">
+<h1>عالم الحكمة و الفلسفة</h1>
+<p>مكتبة عربية هادئة: فلاسفة، كتب، مدارس، و مفاهيم<br>من اليونان إلى العصر المعاصر</p>
+<div class="search">
+<input id="searchInput" placeholder="ابحث عن فيلسوف، كتاب..." oninput="render()">
+<button class="btn" onclick="render()">بحث</button>
 </div>
-
-<footer>
-  صُنع بحب للحكمة <span>◆</span> جميع الحقوق محفوظة © 2025
-</footer>
-
+</div>
+<div class="tabs">
+<button class="tab active" onclick="setSchool('الكل',this)">الكل</button>
+<button class="tab" onclick="setSchool('اليونانية',this)">🏛️ اليونانية</button>
+<button class="tab" onclick="setSchool('الإسلامية',this)">🕌 الإسلامية</button>
+<button class="tab" onclick="setSchool('الحديثة',this)">💡 الحديثة</button>
+<button class="tab" onclick="setSchool('المعاصرة',this)">🌍 المعاصرة</button>
+</div>
+<h3 style="text-align:center">المفاهيم الأساسية</h3>
+<div class="concepts">
+<span class="concept" onclick="setConcept('الوجود')">الوجود</span>
+<span class="concept" onclick="setConcept('المعرفة')">المعرفة</span>
+<span class="concept" onclick="setConcept('الأخلاق')">الأخلاق</span>
+<span class="concept" onclick="setConcept('الجمال')">الجمال</span>
+<span class="concept" onclick="setConcept('الحرية')">الحرية</span>
+</div>
+<div class="grid" id="grid"></div>
+<div class="footer">مكتبة الفلاسفة - المرحلة 1<br> ❤️</div>
 <script>
-const philosophers = [
-  {
-    name: "سقراط",
-    nameEn: "Socrates",
-    era: "يوناني",
-    school: "المدرسة الأخلاقية",
-    bio: "فيلسوف يوناني مؤسس الفلسفة الغربية، ركز على الأخلاق والسؤال السقراطي.",
-    books: ["دفاع سقراط", "أبولوحيا (بلوتو)", "مذكرات أرسطو عن سقراط"],
-    initial: "س"
-  },
-  {
-    name: "أفلاطون",
-    nameEn: "Plato",
-    era: "يوناني",
-    school: "الأفلاطونية",
-    bio: "تلميذ سقراط ومؤسس الأكاديمية، صاحب نظرية المُثُل والميتافيزيقا.",
-    books: ["الجمهورية", "الندوة (المأدبة)", "فيدون", "الدفاع"],
-    initial: "أ"
-  },
-  {
-    name: "أرسطو",
-    nameEn: "Aristotle",
-    era: "يوناني",
-    school: "المشائية",
-    bio: "تلميذ أفلاطون ومعلم الإسكندر الأكبر، مؤسس المنطق والعلوم الطبيعية.",
-    books: ["الميتافيزيقا", "السياسة", "الأخلاق النيقوماخية", "المنطق"],
-    initial: "أ"
-  },
-  {
-    name: "ابن سينا",
-    nameEn: "Avicenna",
-    era: "إسلامي",
-    school: "المشائية الإسلامية",
-    bio: "طبيب وفيلسوف مسلم، لقّب بالشيخ الرئيس، تأثر به الغرب قروناً.",
-    books: ["الشفاء", "الإشارات والتنبيهات", "القانون في الطب", "النجاة"],
-    initial: "ا"
-  },
-  {
-    name: "الغزالي",
-    nameEn: "Al-Ghazali",
-    era: "إسلامي",
-    school: "الصوفية والأشعرية",
-    bio: "حجة الإسلام، ناقد الفلسفة ومؤسس منهج الشك، جمع بين الفقه والتصوف.",
-    books: ["تهافت الفلاسفة", "إحياء علوم الدين", "المنقذ من الضلال"],
-    initial: "غ"
-  },
-  {
-    name: "ابن رشد",
-    nameEn: "Ibn Rushd",
-    era: "إسلامي",
-    school: "الرشدية",
-    bio: "فيلسوف أندلسي وشارح أرسطو الأكبر، دافع عن التوفيق بين الفلسفة والدين.",
-    books: ["تهافت التهافت", "فصل المقال", "الكليات في الطب"],
-    initial: "ر"
-  },
-  {
-    name: "ديكارت",
-    nameEn: "René Descartes",
-    era: "أوروبي",
-    school: "العقلانية",
-    bio: "أبو الفلسفة الحديثة، صاحب الكوجيتو «أنا أفكر إذاً أنا موجود».",
-    books: ["تأملات في الفلسفة الأولى", "مقال في المنهج", "مبادئ الفلسفة"],
-    initial: "د"
-  },
-  {
-    name: "كانط",
-    nameEn: "Immanuel Kant",
-    era: "أوروبي",
-    school: "المثالية الألمانية",
-    bio: "أحدث ثورة في نظرية المعرفة، مؤسس النقدية والأخلاق الواجبية.",
-    books: ["نقد العقل المحض", "نقد العقل العملي", "نقد الحكم", "أسس ميتافيزيقا الأخلاق"],
-    initial: "ك"
-  },
-  {
-    name: "نيتشه",
-    nameEn: "Friedrich Nietzsche",
-    era: "أوروبي",
-    school: "الفلسفة الوجودية",
-    bio: "فيلسوف ألماني ناقد للأخلاق التقليدية، صاحب فكرة «الإنسان الأعلى».",
-    books: ["هكذا تكلم زرادشت", "ما وراء الخير والشر", "جينالوجيا الأخلاق"],
-    initial: "ن"
-  },
-  {
-    name: "سارتر",
-    nameEn: "Jean-Paul Sartre",
-    era: "أوروبي",
-    school: "الوجودية",
-    bio: "فيلسوف وكاتب فرنسي، رائد الوجودية وفكرة «الوجود يسبق الماهية».",
-    books: ["الوجود والعدم", "الغثيان", "الوجودية مذهب إنساني"],
-    initial: "س"
-  },
-  {
-    name: "الجابري",
-    nameEn: "Mohammed Abed Al-Jabri",
-    era: "عربي",
-    school: "العقلانية النقدية",
-    bio: "مفكر مغربي معاصر، اشتهر بنقد العقل العربي ومشروع «نقد العقل العربي».",
-    books: ["تكوين العقل العربي", "بنية العقل العربي", "العقل السياسي العربي"],
-    initial: "ج"
-  },
-  {
-    name: "زكي نجيب محمود",
-    nameEn: "Zaki Naguib Mahmoud",
-    era: "عربي",
-    school: "الوضعية المنطقية",
-    bio: "فيلسوف مصري معاصر، رائد الوضعية المنطقية في العالم العربي.",
-    books: ["المنطق الوضعي", "قصة الفلسفة الحديثة", "عربي بين ثقافتين"],
-    initial: "ز"
-  }
-];
-
-const grid = document.getElementById('grid');
-const filtersContainer = document.getElementById('filters');
-const searchInput = document.getElementById('searchInput');
-const noResults = document.getElementById('noResults');
-
-let currentFilter = 'all';
-let currentSearch = '';
-
-function renderCards() {
-  grid.innerHTML = '';
-  const filtered = philosophers.filter(p => {
-    const matchFilter = currentFilter === 'all' || p.era === currentFilter;
-    const matchSearch = p.name.includes(currentSearch) || 
-                        p.nameEn.toLowerCase().includes(currentSearch.toLowerCase()) ||
-                        p.books.some(b => b.includes(currentSearch));
-    return matchFilter && matchSearch;
-  });
-
-  if (filtered.length === 0) {
-    noResults.style.display = 'block';
-    return;
-  }
-  noResults.style.display = 'none';
-
-  filtered.forEach((p, i) => {
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.style.animationDelay = `${i * 0.08}s`;
-    card.innerHTML = `
-      <div class="card-header">
-        <div class="avatar">${p.initial}</div>
-        <div class="era-badge">${p.era}</div>
-        <div class="philosopher-name">${p.name}</div>
-        <div class="philosopher-name-en">${p.nameEn}</div>
-      </div>
-      <div class="card-body">
-        <div class="philosophy-school">◈ ${p.school}</div>
-        <p class="bio">${p.bio}</p>
-        <div class="books-title">📚 أشهر مؤلفاته</div>
-        <ul class="books-list">
-          ${p.books.map(b => `<li>${b}</li>`).join('')}
-        </ul>
-      </div>
-    `;
-    grid.appendChild(card);
-  });
-}
-
-filtersContainer.addEventListener('click', (e) => {
-  if (e.target.classList.contains('filter-btn')) {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    e.target.classList.add('active');
-    currentFilter = e.target.dataset.filter;
-    renderCards();
-  }
-});
-
-searchInput.addEventListener('input', (e) => {
-  currentSearch = e.target.value.trim();
-  renderCards();
-});
-
-renderCards();
-</script>
-
-</body>
-</html>
+var data=[
+{id:1,name:"سقراط",school:"اليون
