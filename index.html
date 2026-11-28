@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مكتبة الفلاسفة | عالم الحكمة</title>
+<title>مكتبة يوسف | فن اللامبالاة و كتب التنمية</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Noto+Naskh+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -11,9 +11,8 @@ body{margin:0;font-family:'Noto Naskh Arabic',serif;background:#F7F3EA;color:#2F
 h1,h2{font-family:'Amiri',serif}
 header{padding:15px;display:flex;justify-content:space-between;align-items:center;background:#F7F3EA;border-bottom:2px solid #C8B08A;position:sticky;top:0;z-index:10}
 .logo{font-size:24px;font-weight:700}
-.logo span{color:#7A9483}
-.btn{border:none;padding:10px 14px;border-radius:20px;cursor:pointer;font-family:inherit;background:#7A9483;color:#fff;font-size:15px}
-.btn2{background:#8298AB}
+.logo span{color:#E67E22}
+.btn{border:none;padding:10px 16px;border-radius:20px;cursor:pointer;font-family:inherit;background:#E67E22;color:#fff;font-size:15px}
 .hero{text-align:center;padding:30px 15px}
 .hero h1{font-size:38px;margin:0;line-height:1.5}
 .hero p{font-size:18px;line-height:2;opacity:.8}
@@ -21,49 +20,80 @@ header{padding:15px;display:flex;justify-content:space-between;align-items:cente
 .search input{flex:1;padding:13px;border-radius:20px;border:2px solid #C8B08A;background:#fff;font-family:inherit;font-size:16px}
 .tabs{display:flex;gap:8px;overflow:auto;padding:10px}
 .tab{padding:10px 16px;border-radius:20px;border:1px solid #C8B08A;background:#fff;cursor:pointer;white-space:nowrap;font-family:inherit}
-.tab.active{background:#7A9483;color:#fff}
-.concepts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 10px}
-.concept{background:#fff;border:1px solid #C8B08A;padding:8px 14px;border-radius:20px;cursor:pointer}
+.tab.active{background:#E67E22;color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:15px}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.hero h1{font-size:30px}}
-.card{background:#fff;border-radius:20px;padding:16px;border:1px solid #e5ddd0}
-.card .school{font-size:13px;background:#C8B08A;padding:4px 10px;border-radius:20px}
-.card h2{margin:8px 0;font-size:26px}
-.card p{line-height:1.9;font-size:16px}
-.books{margin-top:10px;background:#F7F3EA;padding:10px;border-radius:12px}
+.card{background:#fff;border-radius:20px;padding:16px;border:1px solid #e5ddd0;text-align:center;position:relative}
+.badge{position:absolute;top:10px;left:10px;background:#E67E22;color:#fff;font-size:12px;padding:4px 10px;border-radius:20px}
+.cover{font-size:55px}
+.card .cat{font-size:13px;background:#FDEBD0;padding:4px 10px;border-radius:20px}
+.card h2{margin:10px 0 5px;font-size:26px}
+.author{opacity:.7;margin:0}
+.card p{line-height:1.9;font-size:16px;text-align:right}
+.quote{background:#F7F3EA;padding:10px;border-radius:12px;font-style:italic}
+.read{margin-top:10px;background:#2F3437;color:#fff;border:none;padding:10px 18px;border-radius:20px;cursor:pointer;font-family:inherit;font-size:15px}
 .footer{text-align:center;padding:25px;opacity:.7;line-height:2}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">📚 مكتبة <span>الفلاسفة</span></div>
-<button class="btn btn2">❤️ مفضلتي (<span id="favCount">0</span>)</button>
+<div class="logo">📚 مكتبة <span>يوسف</span></div>
+<button class="btn">🔥 الأكثر قراءة</button>
 </header>
 <div class="hero">
-<h1>عالم الحكمة و الفلسفة</h1>
-<p>مكتبة عربية هادئة: فلاسفة، كتب، مدارس، و مفاهيم<br>من اليونان إلى العصر المعاصر</p>
+<h1>فن اللامبالاة و كتب تغير حياتك</h1>
+<p>كتب تنمية، قوة، و نجاح<br>بحال فن اللامبالاة، العادات الذرية، و بزاف...</p>
 <div class="search">
-<input id="searchInput" placeholder="ابحث عن فيلسوف، كتاب..." oninput="render()">
+<input id="searchInput" placeholder="قلب على كتاب..." oninput="render()">
 <button class="btn" onclick="render()">بحث</button>
 </div>
 </div>
 <div class="tabs">
-<button class="tab active" onclick="setSchool('الكل',this)">الكل</button>
-<button class="tab" onclick="setSchool('اليونانية',this)">🏛️ اليونانية</button>
-<button class="tab" onclick="setSchool('الإسلامية',this)">🕌 الإسلامية</button>
-<button class="tab" onclick="setSchool('الحديثة',this)">💡 الحديثة</button>
-<button class="tab" onclick="setSchool('المعاصرة',this)">🌍 المعاصرة</button>
-</div>
-<h3 style="text-align:center">المفاهيم الأساسية</h3>
-<div class="concepts">
-<span class="concept" onclick="setConcept('الوجود')">الوجود</span>
-<span class="concept" onclick="setConcept('المعرفة')">المعرفة</span>
-<span class="concept" onclick="setConcept('الأخلاق')">الأخلاق</span>
-<span class="concept" onclick="setConcept('الجمال')">الجمال</span>
-<span class="concept" onclick="setConcept('الحرية')">الحرية</span>
+<button class="tab active" onclick="setCat('الكل',this)">الكل</button>
+<button class="tab" onclick="setCat('تنمية',this)">🌱 تنمية</button>
+<button class="tab" onclick="setCat('نجاح',this)">💰 نجاح و فلوس</button>
+<button class="tab" onclick="setCat('عقل',this)">🧠 العقل و النفس</button>
+<button class="tab" onclick="setCat('روايات',this)">📖 روايات</button>
 </div>
 <div class="grid" id="grid"></div>
-<div class="footer">مكتبة الفلاسفة - المرحلة 1<br> ❤️</div>
+<div class="footer">مكتبة يوسف - كتب تغير حياتك<br>صُنع بحب من طرف يوسف ❤️</div>
 <script>
 var data=[
-{id:1,name:"سقراط",school:"اليون
+{id:1,title:"فن اللامبالاة",author:"مارك مانسون",cat:"تنمية",cover:"😎",badge:"الأكثر قراءة",quote:"الحياة صعبة، و لكن اختيارك لما تهتم به هو ما يصنع الفرق.",desc:"الكتاب اللي قلب الدنيا! كيعلمك كيفاش متبقاش تسوق لكلشي، و تركز غير على الحوايج اللي كتستاهل. كتاب واعر و مضحك و واقعي."},
+{id:2,title:"العادات الذرية",author:"جيمس كلير",cat:"تنمية",cover:"⚡",badge:"جديد",quote:"لا تركز على الأهداف، ركز على الأنظمة.",desc:"كيفاش تبدل حياتك بـ 1% كل نهار. إلا بغيتي تولي تقرا، تتريني، ولا تحبس عادة خايبة، هادا هو الكتاب."},
+{id:3,title:"قوة الآن",author:"إيكهارت تول",cat:"عقل",cover:"🧘",badge:"",quote:"الماضي مات، و المستقبل لم يأتِ بعد. عندك غير الآن.",desc:"كتاب كيعلمك تعيش مرتاح و تحبس التفكير الزايد و القلق."},
+{id:4,title:"فكر و تصبح غنياً",author:"نابليون هيل",cat:"نجاح",cover:"💰",badge:"",quote:"كل ما يستطيع العقل أن يتخيله، يستطيع تحقيقه.",desc:"أشهر كتاب فلوس في العالم. كيعلمك كيفاش الأغنياء كيفكرو."},
+{id:5,title:"الأب الغني و الأب الفقير",author:"روبرت كيوساكي",cat:"نجاح",cover:"🏦",badge:"",quote:"لا تعمل من أجل المال، اجعل المال يعمل من أجلك.",desc:"علاش الفقراء كيبقاو فقراء؟ و كيفاش تدير مشاريع و انت صغير."},
+{id:6,title:"لا تكن لطيفاً أكثر من اللازم",author:"ديوك روبنسون",cat:"عقل",cover:"🛑",badge:"بحال فن اللامبالاة",quote:"قول لا ماشي قلة أدب، قول لا هي احترام لراسك.",desc:"إلا كنتي كتقول آه لكلشي و كتعيا، هاد الكتاب ليك نتا. كيعلمك تقول لا بلا ما تحس بالذنب."},
+{id:7,title:"الخيميائي",author:"باولو كويلو",cat:"روايات",cover:"🌵",badge:"",quote:"إذا أردت شيئاً، الكون كله يتآمر لتحقيقه.",desc:"قصة شاب كيقلب على الكنز ديالو، رواية خفيفة و فيها بزاف ديال الحكمة."},
+{id:8,title:"نظرية الفستق",author:"فهد عامر الأحمدي",cat:"تنمية",cover:"🥜",badge:"",quote:"أنت ما تفكر فيه.",desc:"كتاب عربي واعر، فيه 52 فكرة كتخليك تشوف الحياة بطريقة أخرى."},
+{id:9,title:"كيف تؤثر على الآخرين",author:"ديل كارنيجي",cat:"نجاح",cover:"🤝",badge:"",quote:"الناس كتنسى شنو قلتي، و لكن ماكتنساش كيفاش حسستيهم.",desc:"كيفاش تكون محبوب، و تقنع الناس، و تدير صحاب بسهولة."},
+{id:10,title:"عقدك النفسية سجنك الأبدي",author:"يوسف الحسني",cat:"عقل",cover:"🔓",badge:"جديد",quote:"أول خطوة للحرية هي أن تعرف شنو حابسك.",desc:"كتاب كيهضر على العقد اللي عندنا من الصغر و كيفاش نتخلصو منهم."},
+{id:11,title:"أغنى رجل في بابل",author:"جورج كلاسون",cat:"نجاح",cover:"🏛️",badge:"",quote:"ادفع لنفسك أولاً.",desc:"قصص قديمة كتعلمك كيفاش تجمع الفلوس و تديرها تزيد."},
+{id:12,title:"فن الحب",author:"إريك فروم",cat:"عقل",cover:"❤️",badge:"",quote:"الحب فن، ماشي غير إحساس.",desc:"شنو هو الحب الحقيقي؟ و علاش بزاف ديال الناس كيفشلو فيه؟"}
+];
+var currentCat='الكل';
+function render(){
+var q=document.getElementById('searchInput').value;
+var html='';
+for(var i=0;i<data.length;i++){
+var b=data[i];
+if(currentCat!=='الكل' && b.cat!==currentCat) continue;
+if(q!=='' && b.title.indexOf(q)===-1 && b.author.indexOf(q)===-1) continue;
+var badgeHtml=b.badge?'<span class="badge">'+b.badge+'</span>':'';
+html+='<div class="card">'+badgeHtml+'<div class="cover">'+b.cover+'</div><span class="cat">'+b.cat+'</span><h2>'+b.title+'</h2><p class="author">✍️ '+b.author+'</p><p class="quote">"'+b.quote+'"</p><p>'+b.desc+'</p><button class="read" onclick="alert(\'قريبا غادي تقرا: '+b.title+'\')">📖 اقرأ الآن</button></div>';
+}
+if(html==='') html='<p style="text-align:center">لا توجد نتائج...</p>';
+document.getElementById('grid').innerHTML=html;
+}
+function setCat(c,el){
+currentCat=c;
+var tabs=document.querySelectorAll('.tab');
+for(var i=0;i<tabs.length;i++) tabs[i].classList.remove('active');
+el.classList.add('active');
+render();
+}
+render();
+</script>
+</body>
+</html>
