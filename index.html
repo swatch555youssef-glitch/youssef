@@ -1,98 +1,350 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مكتبة يوسف | فن اللامبالاة و كتب التنمية</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Noto+Naskh+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:'Noto Naskh Arabic',serif;background:#F7F3EA;color:#2F3437}
-h1,h2{font-family:'Amiri',serif}
-header{padding:15px;display:flex;justify-content:space-between;align-items:center;background:#F7F3EA;border-bottom:2px solid #C8B08A;position:sticky;top:0;z-index:10}
-.logo{font-size:24px;font-weight:700}
-.logo span{color:#E67E22}
-.btn{border:none;padding:10px 16px;border-radius:20px;cursor:pointer;font-family:inherit;background:#E67E22;color:#fff;font-size:15px}
-.hero{text-align:center;padding:30px 15px}
-.hero h1{font-size:38px;margin:0;line-height:1.5}
-.hero p{font-size:18px;line-height:2;opacity:.8}
-.search{max-width:600px;margin:15px auto;display:flex;gap:8px;padding:0 10px}
-.search input{flex:1;padding:13px;border-radius:20px;border:2px solid #C8B08A;background:#fff;font-family:inherit;font-size:16px}
-.tabs{display:flex;gap:8px;overflow:auto;padding:10px}
-.tab{padding:10px 16px;border-radius:20px;border:1px solid #C8B08A;background:#fff;cursor:pointer;white-space:nowrap;font-family:inherit}
-.tab.active{background:#E67E22;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:15px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.hero h1{font-size:30px}}
-.card{background:#fff;border-radius:20px;padding:16px;border:1px solid #e5ddd0;text-align:center;position:relative}
-.badge{position:absolute;top:10px;left:10px;background:#E67E22;color:#fff;font-size:12px;padding:4px 10px;border-radius:20px}
-.cover{font-size:55px}
-.card .cat{font-size:13px;background:#FDEBD0;padding:4px 10px;border-radius:20px}
-.card h2{margin:10px 0 5px;font-size:26px}
-.author{opacity:.7;margin:0}
-.card p{line-height:1.9;font-size:16px;text-align:right}
-.quote{background:#F7F3EA;padding:10px;border-radius:12px;font-style:italic}
-.read{margin-top:10px;background:#2F3437;color:#fff;border:none;padding:10px 18px;border-radius:20px;cursor:pointer;font-family:inherit;font-size:15px}
-.footer{text-align:center;padding:25px;opacity:.7;line-height:2}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة الكتب الرقمية | تحميل PDF</title>
+    <!-- Google Fonts for Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(145deg, #f8f9fc 0%, #eef1f7 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            color: #1e2b3c;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #1e2b3c;
+            letter-spacing: -0.5px;
+            display: inline-block;
+            position: relative;
+        }
+
+        .header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+            border-radius: 4px;
+        }
+
+        .header p {
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            color: #5a6b7c;
+            font-weight: 300;
+        }
+
+        /* مكتبة الشبكة */
+        .library-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        /* بطاقة الكتاب */
+        .book-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1.5rem 1.2rem 1.5rem 1.2rem;
+            box-shadow: 0 20px 30px -10px rgba(0, 20, 40, 0.08), 0 8px 15px -6px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(2px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 45px -15px rgba(108, 92, 231, 0.25), 0 12px 20px -8px rgba(0, 0, 0, 0.05);
+            border-color: rgba(108, 92, 231, 0.2);
+        }
+
+        .book-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .book-card:hover::before {
+            opacity: 1;
+        }
+
+        /* أيقونة الكتاب */
+        .book-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: white;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s;
+        }
+
+        .book-card:hover .book-icon {
+            transform: scale(1.02) rotate(-2deg);
+        }
+
+        /* ألوان مختلفة للأيقونات */
+        .icon-1 { background: linear-gradient(145deg, #6c5ce7, #5b4cdb); }
+        .icon-2 { background: linear-gradient(145deg, #00b894, #009b7a); }
+        .icon-3 { background: linear-gradient(145deg, #e17055, #c95a42); }
+        .icon-4 { background: linear-gradient(145deg, #0984e3, #006fbb); }
+        .icon-5 { background: linear-gradient(145deg, #fdcb6e, #e2b450); color: #1e2b3c; }
+        .icon-6 { background: linear-gradient(145deg, #e84393, #c92a7a); }
+
+        /* محتوى الكتاب */
+        .book-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1e2b3c;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+            min-height: 3.6rem;
+        }
+
+        .book-author {
+            font-size: 0.95rem;
+            color: #6c7a8a;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 400;
+        }
+
+        .book-author i {
+            font-size: 0.8rem;
+            color: #a29bfe;
+        }
+
+        .book-desc {
+            font-size: 0.85rem;
+            color: #7f8c9a;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* أزرار الإجراءات */
+        .book-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .btn {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0.75rem 0.5rem;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            font-family: 'Cairo', sans-serif;
+            letter-spacing: 0.2px;
+        }
+
+        .btn-read {
+            background: #f0f2f8;
+            color: #1e2b3c;
+            border: 1px solid #e2e6ef;
+        }
+
+        .btn-read:hover {
+            background: #e4e8f3;
+            border-color: #cbd2e2;
+        }
+
+        .btn-download {
+            background: linear-gradient(145deg, #6c5ce7, #5b4cdb);
+            color: white;
+            box-shadow: 0 6px 12px -6px rgba(108, 92, 231, 0.4);
+        }
+
+        .btn-download:hover {
+            background: linear-gradient(145deg, #5b4cdb, #4a3bc9);
+            box-shadow: 0 10px 18px -8px rgba(108, 92, 231, 0.6);
+            transform: scale(1.02);
+        }
+
+        .btn i {
+            font-size: 0.9rem;
+        }
+
+        /* تذييل بسيط */
+        .footer-note {
+            margin-top: 3.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #8b9aab;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding-top: 2rem;
+        }
+
+        /* استجابة للشاشات الصغيرة */
+        @media (max-width: 600px) {
+            body { padding: 1.5rem 1rem; }
+            .header h1 { font-size: 2rem; }
+            .library-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            .book-title { font-size: 1.25rem; min-height: auto; }
+            .book-card { padding: 1.3rem; }
+        }
+    </style>
 </head>
 <body>
-<header>
-<div class="logo">📚 مكتبة <span>يوسف</span></div>
-<button class="btn">🔥 الأكثر قراءة</button>
-</header>
-<div class="hero">
-<h1>فن اللامبالاة و كتب تغير حياتك</h1>
-<p>كتب تنمية، قوة، و نجاح<br>بحال فن اللامبالاة، العادات الذرية، و بزاف...</p>
-<div class="search">
-<input id="searchInput" placeholder="قلب على كتاب..." oninput="render()">
-<button class="btn" onclick="render()">بحث</button>
-</div>
-</div>
-<div class="tabs">
-<button class="tab active" onclick="setCat('الكل',this)">الكل</button>
-<button class="tab" onclick="setCat('تنمية',this)">🌱 تنمية</button>
-<button class="tab" onclick="setCat('نجاح',this)">💰 نجاح و فلوس</button>
-<button class="tab" onclick="setCat('عقل',this)">🧠 العقل و النفس</button>
-<button class="tab" onclick="setCat('روايات',this)">📖 روايات</button>
-</div>
-<div class="grid" id="grid"></div>
-<div class="footer">مكتبة يوسف - كتب تغير حياتك<br>صُنع بحب من طرف يوسف ❤️</div>
-<script>
-var data=[
-{id:1,title:"فن اللامبالاة",author:"مارك مانسون",cat:"تنمية",cover:"😎",badge:"الأكثر قراءة",quote:"الحياة صعبة، و لكن اختيارك لما تهتم به هو ما يصنع الفرق.",desc:"الكتاب اللي قلب الدنيا! كيعلمك كيفاش متبقاش تسوق لكلشي، و تركز غير على الحوايج اللي كتستاهل. كتاب واعر و مضحك و واقعي."},
-{id:2,title:"العادات الذرية",author:"جيمس كلير",cat:"تنمية",cover:"⚡",badge:"جديد",quote:"لا تركز على الأهداف، ركز على الأنظمة.",desc:"كيفاش تبدل حياتك بـ 1% كل نهار. إلا بغيتي تولي تقرا، تتريني، ولا تحبس عادة خايبة، هادا هو الكتاب."},
-{id:3,title:"قوة الآن",author:"إيكهارت تول",cat:"عقل",cover:"🧘",badge:"",quote:"الماضي مات، و المستقبل لم يأتِ بعد. عندك غير الآن.",desc:"كتاب كيعلمك تعيش مرتاح و تحبس التفكير الزايد و القلق."},
-{id:4,title:"فكر و تصبح غنياً",author:"نابليون هيل",cat:"نجاح",cover:"💰",badge:"",quote:"كل ما يستطيع العقل أن يتخيله، يستطيع تحقيقه.",desc:"أشهر كتاب فلوس في العالم. كيعلمك كيفاش الأغنياء كيفكرو."},
-{id:5,title:"الأب الغني و الأب الفقير",author:"روبرت كيوساكي",cat:"نجاح",cover:"🏦",badge:"",quote:"لا تعمل من أجل المال، اجعل المال يعمل من أجلك.",desc:"علاش الفقراء كيبقاو فقراء؟ و كيفاش تدير مشاريع و انت صغير."},
-{id:6,title:"لا تكن لطيفاً أكثر من اللازم",author:"ديوك روبنسون",cat:"عقل",cover:"🛑",badge:"بحال فن اللامبالاة",quote:"قول لا ماشي قلة أدب، قول لا هي احترام لراسك.",desc:"إلا كنتي كتقول آه لكلشي و كتعيا، هاد الكتاب ليك نتا. كيعلمك تقول لا بلا ما تحس بالذنب."},
-{id:7,title:"الخيميائي",author:"باولو كويلو",cat:"روايات",cover:"🌵",badge:"",quote:"إذا أردت شيئاً، الكون كله يتآمر لتحقيقه.",desc:"قصة شاب كيقلب على الكنز ديالو، رواية خفيفة و فيها بزاف ديال الحكمة."},
-{id:8,title:"نظرية الفستق",author:"فهد عامر الأحمدي",cat:"تنمية",cover:"🥜",badge:"",quote:"أنت ما تفكر فيه.",desc:"كتاب عربي واعر، فيه 52 فكرة كتخليك تشوف الحياة بطريقة أخرى."},
-{id:9,title:"كيف تؤثر على الآخرين",author:"ديل كارنيجي",cat:"نجاح",cover:"🤝",badge:"",quote:"الناس كتنسى شنو قلتي، و لكن ماكتنساش كيفاش حسستيهم.",desc:"كيفاش تكون محبوب، و تقنع الناس، و تدير صحاب بسهولة."},
-{id:10,title:"عقدك النفسية سجنك الأبدي",author:"يوسف الحسني",cat:"عقل",cover:"🔓",badge:"جديد",quote:"أول خطوة للحرية هي أن تعرف شنو حابسك.",desc:"كتاب كيهضر على العقد اللي عندنا من الصغر و كيفاش نتخلصو منهم."},
-{id:11,title:"أغنى رجل في بابل",author:"جورج كلاسون",cat:"نجاح",cover:"🏛️",badge:"",quote:"ادفع لنفسك أولاً.",desc:"قصص قديمة كتعلمك كيفاش تجمع الفلوس و تديرها تزيد."},
-{id:12,title:"فن الحب",author:"إريك فروم",cat:"عقل",cover:"❤️",badge:"",quote:"الحب فن، ماشي غير إحساس.",desc:"شنو هو الحب الحقيقي؟ و علاش بزاف ديال الناس كيفشلو فيه؟"}
-];
-var currentCat='الكل';
-function render(){
-var q=document.getElementById('searchInput').value;
-var html='';
-for(var i=0;i<data.length;i++){
-var b=data[i];
-if(currentCat!=='الكل' && b.cat!==currentCat) continue;
-if(q!=='' && b.title.indexOf(q)===-1 && b.author.indexOf(q)===-1) continue;
-var badgeHtml=b.badge?'<span class="badge">'+b.badge+'</span>':'';
-html+='<div class="card"><div class="cover">'+b.cover+'</div>'+badgeHtml+'<span class="cat">'+b.cat+'</span><h2>'+b.title+'</h2><p class="author">'+b.author+'</p><p class="quote">'+b.quote+'</p><p>'+b.desc+'</p><button class="read-btn" onclick="window.open(b.file,\'_blank\')">اقرأ الآن</button></div>';
-if(html==='') html='<p style="text-align:center">لا توجد نتائج...</p>';
-document.getElementById('grid').innerHTML=html;
-}
-function setCat(c,el){
-currentCat=c;
-var tabs=document.querySelectorAll('.tab');
-for(var i=0;i<tabs.length;i++) tabs[i].classList.remove('active');
-el.classList.add('active');
-render();
-}
-render();
-</script>
+    <div class="container">
+        <!-- رأس الصفحة -->
+        <header class="header">
+            <h1>مكتبة الكتب الرقمية</h1>
+            <p>حمّل كتب PDF حقيقية ومجانية بروابط مباشرة</p>
+        </header>
+
+        <!-- شبكة الكتب -->
+        <div class="library-grid">
+            
+            <!-- كتاب 1: فن اللامبالاة -->
+            <div class="book-card">
+                <div class="book-icon icon-1">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3 class="book-title">فن اللامبالاة</h3>
+                <div class="book-author"><i class="fas fa-user"></i> مارك مانسون</div>
+                <p class="book-desc">دليل غير تقليدي للعيش حياة أفضل عبر التركيز على ما يهم حقاً.</p>
+                <div class="book-actions">
+                    <a href="https://www.hindawi.org/books/96333953/" class="btn btn-read" target="_blank" rel="noopener"><i class="fas fa-eye"></i> قراءة</a>
+                    <a href="https://www.hindawi.org/books/96333953/" class="btn btn-download" target="_blank" rel="noopener"><i class="fas fa-download"></i> تحميل</a>
+                </div>
+            </div>
+
+            <!-- كتاب 2: مقدمة ابن خلدون -->
+            <div class="book-card">
+                <div class="book-icon icon-2">
+                    <i class="fas fa-scroll"></i>
+                </div>
+                <h3 class="book-title">مقدمة ابن خلدون</h3>
+                <div class="book-author"><i class="fas fa-user"></i> عبد الرحمن بن خلدون</div>
+                <p class="book-desc">أساس علم الاجتماع والعمران البشري، من أعظم الكتب التراثية.</p>
+                <div class="book-actions">
+                    <a href="https://www.hindawi.org/books/24734248/" class="btn btn-read" target="_blank" rel="noopener"><i class="fas fa-eye"></i> قراءة</a>
+                    <a href="https://www.hindawi.org/books/24734248/" class="btn btn-download" target="_blank" rel="noopener"><i class="fas fa-download"></i> تحميل</a>
+                </div>
+            </div>
+
+            <!-- كتاب 3: كليلة ودمنة -->
+            <div class="book-card">
+                <div class="book-icon icon-3">
+                    <i class="fas fa-dove"></i>
+                </div>
+                <h3 class="book-title">كليلة ودمنة</h3>
+                <div class="book-author"><i class="fas fa-user"></i> عبد الله بن المقفع</div>
+                <p class="book-desc">حكايات على ألسنة الحيوانات تحمل حكمة و فلسفة في السياسة والأخلاق.</p>
+                <div class="book-actions">
+                    <a href="https://www.hindawi.org/books/57293180/" class="btn btn-read" target="_blank" rel="noopener"><i class="fas fa-eye"></i> قراءة</a>
+                    <a href="https://www.hindawi.org/books/57293180/" class="btn btn-download" target="_blank" rel="noopener"><i class="fas fa-download"></i> تحميل</a>
+                </div>
+            </div>
+
+            <!-- كتاب 4: ذاكرة الجسد -->
+            <div class="book-card">
+                <div class="book-icon icon-4">
+                    <i class="fas fa-feather-alt"></i>
+                </div>
+                <h3 class="book-title">ذاكرة الجسد</h3>
+                <div class="book-author"><i class="fas fa-user"></i> أحلام مستغانمي</div>
+                <p class="book-desc">رواية عربية شهيرة تمزج بين الحب والثورة والذاكرة الجزائرية.</p>
+                <div class="book-actions">
+                    <a href="https://www.hindawi.org/books/22644682/" class="btn btn-read" target="_blank" rel="noopener"><i class="fas fa-eye"></i> قراءة</a>
+                    <a href="https://www.hindawi.org/books/22644682/" class="btn btn-download" target="_blank" rel="noopener"><i class="fas fa-download"></i> تحميل</a>
+                </div>
+            </div>
+
+            <!-- كتاب 5: الأسود يليق بك -->
+            <div class="book-card">
+                <div class="book-icon icon-5">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3 class="book-title">الأسود يليق بك</h3>
+                <div class="book-author"><i class="fas fa-user"></i> أحلام مستغانمي</div>
+                <p class="book-desc">رواية عن الحب والانتقام والمرأة التي تختار قدرها بنفسها.</p>
+                <div class="book-actions">
+                    <a href="https://www.hindawi.org/books/39434879/" class="btn btn-read" target="_blank" rel="noopener"><i class="fas fa-eye"></i> قراءة</a>
+                    <a href="https://www.hindawi.org/books/39434879/" class="btn btn-download" target="_blank" rel="noopener"><i class="fas fa-download"></i> تحميل</a>
+                </div>
+            </div>
+
+            <!-- كتاب 6: الأيام -->
+            <div class="book-card">
+                <div class="book-icon icon-6">
+                    <i class="fas fa-sun"></i>
+                </div>
+                <h3 class="book-title">الأيام</h3>
+                <div class="book-author"><i class="fas fa-user"></i> طه حسين</div>
+                <p class="book-desc">سيرة ذاتية لعميد الأدب العربي، تحكي رحلة طفل أعمى نحو العلم.</p>
+                <div class="book-actions">
+                    <a href="https://www.hindawi.org/books/42920385/" class="btn btn-read" target="_blank" rel="noopener"><i class="fas fa-eye"></i> قراءة</a>
+                    <a href="https://www.hindawi.org/books/42920385/" class="btn btn-download" target="_blank" rel="noopener"><i class="fas fa-download"></i> تحميل</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <i class="fas fa-book-open"></i> جميع الكتب متاحة مجاناً عبر مؤسسة هنداوي والمصادر المفتوحة
+        </div>
+    </div>
 </body>
 </html>
