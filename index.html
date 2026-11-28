@@ -81,7 +81,7 @@ var b=data[i];
 if(currentCat!=='الكل' && b.cat!==currentCat) continue;
 if(q!=='' && b.title.indexOf(q)===-1 && b.author.indexOf(q)===-1) continue;
 var badgeHtml=b.badge?'<span class="badge">'+b.badge+'</span>':'';
-<button class="read-btn" onclick="window.open(b.file,'_blank')">اقرأ الآن</button>
+html+='<div class="card"><div class="cover">'+b.cover+'</div>'+badgeHtml+'<span class="cat">'+b.cat+'</span><h2>'+b.title+'</h2><p class="author">'+b.author+'</p><p class="quote">'+b.quote+'</p><p>'+b.desc+'</p><button class="read-btn" onclick="window.open(b.file,\'_blank\')">اقرأ الآن</button></div>';
 if(html==='') html='<p style="text-align:center">لا توجد نتائج...</p>';
 document.getElementById('grid').innerHTML=html;
 }
